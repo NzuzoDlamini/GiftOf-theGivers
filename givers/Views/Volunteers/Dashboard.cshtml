@@ -1,0 +1,283 @@
+@model givers.ViewModels.VolunteerDashboardViewModel
+@{
+    ViewData["Title"] = "Volunteer Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-users me-2"></i>Volunteer Dashboard</h2>
+    <div>
+        <a asp-action="Tasks" class="btn btn-primary me-2">
+            <i class="fas fa-tasks me-1"></i>Browse Tasks
+        </a>
+        <a asp-action="Profile" class="btn btn-outline-secondary">
+            <i class="fas fa-user-edit me-1"></i>Edit Profile
+        </a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["InfoMessage"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["InfoMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Volunteer Stats -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-clock fa-2x mb-2"></i>
+                <h4>@Model.TotalHours.ToString("N1")</h4>
+                <p class="card-text">Hours Contributed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                <h4>@Model.TasksCompleted</h4>
+                <p class="card-text">Tasks Completed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-tasks fa-2x mb-2"></i>
+                <h4>@Model.AssignedTasks.Count</h4>
+                <p class="card-text">Current Tasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-star fa-2x mb-2"></i>
+                <h4>@(Model.Volunteer.Rating?.ToString("N1") ?? "N/A")</h4>
+                <p class="card-text">Average Rating</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Current Tasks -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Current Tasks</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.AssignedTasks.Any())
+                {
+                    @foreach (var task in Model.AssignedTasks)
+                    {
+                        <div class="border-bottom py-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6>@task.Task.Title</h6>
+                                    <p class="text-muted mb-1">@task.Task.Description</p>
+                                    @if (task.Task.Incident != null)
+                                    {
+                                        <small class="text-muted">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            @task.Task.Incident.IncidentType
+                                        </small>
+                                    }
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-@(task.Task.Priority >= 8 ? "danger" : task.Task.Priority >= 5 ? "warning" : "info")">
+                                        Priority @task.Task.Priority
+                                    </span>
+                                    @if (task.Task.DateDue.HasValue)
+                                    {
+                                        <br><small class="text-muted">Due: @task.Task.DateDue.Value.ToString("MMM dd")</small>
+                                    }
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <button class="btn btn-sm btn-success complete-task" 
+                                        data-task-id="@task.TaskId" 
+                                        data-task-title="@task.Task.Title">
+                                    <i class="fas fa-check me-1"></i>Complete Task
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-3">
+                        <i class="fas fa-tasks fa-2x text-muted mb-2"></i>
+                        <p class="text-muted">No current tasks assigned</p>
+                        <a asp-action="Tasks" class="btn btn-primary">
+                            <i class="fas fa-search me-1"></i>Find Tasks
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Tasks -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Available Tasks</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.AvailableTasks.Any())
+                {
+                    @foreach (var task in Model.AvailableTasks.Take(5))
+                    {
+                        <div class="border-bottom py-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6>@task.Title</h6>
+                                    <p class="text-muted mb-1">@task.Description</p>
+                                    @if (task.Incident != null)
+                                    {
+                                        <small class="text-muted">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            @task.Incident.IncidentType
+                                        </small>
+                                    }
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-@(task.Priority >= 8 ? "danger" : task.Priority >= 5 ? "warning" : "info")">
+                                        Priority @task.Priority
+                                    </span>
+                                    @if (task.DateDue.HasValue)
+                                    {
+                                        <br><small class="text-muted">Due: @task.DateDue.Value.ToString("MMM dd")</small>
+                                    }
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <form asp-action="AssignTask" method="post" class="d-inline">
+                                    <input name="taskId" type="hidden" value="@task.TaskId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-hand-paper me-1"></i>Volunteer
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (Model.AvailableTasks.Count > 5)
+                    {
+                        <div class="text-center pt-3">
+                            <a asp-action="Tasks" class="btn btn-primary">
+                                View All @Model.AvailableTasks.Count Tasks
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-3">
+                        <i class="fas fa-clipboard-list fa-2x text-muted mb-2"></i>
+                        <p class="text-muted">No available tasks at the moment</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Completed Tasks -->
+@if (Model.CompletedTasks.Any())
+{
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Recently Completed Tasks</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @foreach (var task in Model.CompletedTasks.Take(6))
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="border rounded p-3">
+                            <h6>@task.Task.Title</h6>
+                            <p class="text-muted small mb-2">@task.Task.Description</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-success">
+                                    <i class="fas fa-check me-1"></i>Completed
+                                </small>
+                                <small class="text-muted">
+                                    @task.DateCompleted?.ToString("MMM dd")
+                                </small>
+                            </div>
+                            @if (task.HoursWorked.HasValue)
+                            {
+                                <small class="text-info">
+                                    <i class="fas fa-clock me-1"></i>@task.HoursWorked.Value hours
+                                </small>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Complete Task Modal -->
+<div class="modal fade" id="completeTaskModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Complete Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="CompleteTask" method="post">
+                <div class="modal-body">
+                    <input type="hidden" name="taskId" id="modalTaskId" />
+                    <p>Mark task "<span id="modalTaskTitle"></span>" as completed?</p>
+                    
+                    <div class="mb-3">
+                        <label for="hoursWorked" class="form-label">Hours Worked</label>
+                        <input type="number" name="hoursWorked" class="form-control" step="0.5" min="0" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="comments" class="form-label">Comments (Optional)</label>
+                        <textarea name="comments" class="form-control" rows="3" 
+                                  placeholder="Any additional notes about the task completion..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Complete Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.complete-task').click(function() {
+                const taskId = $(this).data('task-id');
+                const taskTitle = $(this).data('task-title');
+                
+                $('#modalTaskId').val(taskId);
+                $('#modalTaskTitle').text(taskTitle);
+                
+                $('#completeTaskModal').modal('show');
+            });
+        });
+    </script>
+}

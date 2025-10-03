@@ -1,0 +1,238 @@
+@model givers.ViewModels.DonationViewModel
+@{
+    ViewData["Title"] = "Make a Donation";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-heart me-2"></i>Make a Donation</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" id="donationForm">
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <!-- Donation Type Selection -->
+                    <div class="mb-4">
+                        <label asp-for="DonationType" class="form-label h5"></label>
+                        <select asp-for="DonationType" class="form-select" asp-items="ViewBag.DonationTypes" id="donationType">
+                            <option value="">Select Donation Type</option>
+                        </select>
+                        <span asp-validation-for="DonationType" class="text-danger"></span>
+                    </div>
+
+                    <!-- Monetary Donation Section -->
+                    <div id="monetarySection" style="display: none;">
+                        <h5 class="border-bottom pb-2 mb-3">Monetary Donation</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Amount" class="form-label"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R</span>
+                                    <input asp-for="Amount" class="form-control" placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="Amount" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PaymentMethod" class="form-label"></label>
+                                <select asp-for="PaymentMethod" class="form-select" asp-items="ViewBag.PaymentMethods">
+                                    <option value="">Select Payment Method</option>
+                                </select>
+                                <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Amount Buttons -->
+                        <div class="mb-3">
+                            <label class="form-label">Quick Amount Selection:</label>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button type="button" class="btn btn-outline-success quick-amount" data-amount="50">R 50</button>
+                                <button type="button" class="btn btn-outline-success quick-amount" data-amount="100">R 100</button>
+                                <button type="button" class="btn btn-outline-success quick-amount" data-amount="250">R 250</button>
+                                <button type="button" class="btn btn-outline-success quick-amount" data-amount="500">R 500</button>
+                                <button type="button" class="btn btn-outline-success quick-amount" data-amount="1000">R 1,000</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Material Donation Section -->
+                    <div id="materialSection" style="display: none;">
+                        <h5 class="border-bottom pb-2 mb-3">Material Donation</h5>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Amount" class="form-label">Estimated Total Value</label>
+                            <div class="input-group">
+                                <span class="input-group-text">R</span>
+                                <input asp-for="Amount" class="form-control" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+
+                        <div id="resourcesContainer">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label class="form-label h6">Resources</label>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="addResource">
+                                    <i class="fas fa-plus me-1"></i>Add Resource
+                                </button>
+                            </div>
+                            
+                            <!-- Resource Template -->
+                            <div class="resource-item border rounded p-3 mb-3">
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <label class="form-label">Resource Type</label>
+                                        <select name="Resources[0].ResourceType" class="form-select" asp-items="ViewBag.ResourceTypes">
+                                            <option value="">Select Type</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 mb-2">
+                                        <label class="form-label">Quantity</label>
+                                        <input name="Resources[0].Quantity" type="number" class="form-control" min="1" />
+                                    </div>
+                                    <div class="col-md-2 mb-2">
+                                        <label class="form-label">Unit</label>
+                                        <select name="Resources[0].Unit" class="form-select" asp-items="ViewBag.Units">
+                                            <option value="pieces">pieces</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-2">
+                                        <label class="form-label">Estimated Value</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">R</span>
+                                            <input name="Resources[0].EstimatedValue" type="number" class="form-control" step="0.01" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1 d-flex align-items-end mb-2">
+                                        <button type="button" class="btn btn-sm btn-outline-danger remove-resource" disabled>
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label">Description</label>
+                                        <input name="Resources[0].Description" type="text" class="form-control" placeholder="Additional details..." />
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label">Storage Location</label>
+                                        <input name="Resources[0].StorageLocation" type="text" class="form-control" placeholder="Where can we collect it?" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Donation Section -->
+                    <div id="serviceSection" style="display: none;">
+                        <h5 class="border-bottom pb-2 mb-3">Service Donation</h5>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Amount" class="form-label">Estimated Value of Service</label>
+                            <div class="input-group">
+                                <span class="input-group-text">R</span>
+                                <input asp-for="Amount" class="form-control" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Service Donations:</strong> Professional services, skills, or time donated to support relief efforts. 
+                            We will contact you to coordinate the service provision.
+                        </div>
+                    </div>
+
+                    <!-- Anonymous Option -->
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="IsAnonymous" class="form-check-input" />
+                            <label asp-for="IsAnonymous" class="form-check-label">
+                                Make this donation anonymous
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-heart me-1"></i>Complete Donation
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        let resourceIndex = 1;
+
+        $(document).ready(function() {
+            // Handle donation type change
+            $('#donationType').change(function() {
+                const type = $(this).val();
+                $('#monetarySection, #materialSection, #serviceSection').hide();
+                
+                if (type === 'Monetary') {
+                    $('#monetarySection').show();
+                } else if (type === 'Material') {
+                    $('#materialSection').show();
+                } else if (type === 'Service') {
+                    $('#serviceSection').show();
+                }
+            });
+
+            // Quick amount buttons
+            $('.quick-amount').click(function() {
+                const amount = $(this).data('amount');
+                $('#Amount').val(amount);
+                $('.quick-amount').removeClass('btn-success').addClass('btn-outline-success');
+                $(this).removeClass('btn-outline-success').addClass('btn-success');
+            });
+
+            // Add resource functionality
+            $('#addResource').click(function() {
+                const template = $('.resource-item').first().clone();
+                
+                // Update indices
+                template.find('input, select').each(function() {
+                    const name = $(this).attr('name');
+                    if (name) {
+                        $(this).attr('name', name.replace('[0]', '[' + resourceIndex + ']'));
+                        $(this).val('');
+                    }
+                });
+                
+                // Enable remove button
+                template.find('.remove-resource').prop('disabled', false);
+                
+                $('#resourcesContainer').append(template);
+                resourceIndex++;
+                
+                updateRemoveButtons();
+            });
+
+            // Remove resource functionality
+            $(document).on('click', '.remove-resource', function() {
+                $(this).closest('.resource-item').remove();
+                updateRemoveButtons();
+            });
+
+            function updateRemoveButtons() {
+                const items = $('.resource-item');
+                if (items.length === 1) {
+                    items.find('.remove-resource').prop('disabled', true);
+                } else {
+                    items.find('.remove-resource').prop('disabled', false);
+                }
+            }
+        });
+    </script>
+}

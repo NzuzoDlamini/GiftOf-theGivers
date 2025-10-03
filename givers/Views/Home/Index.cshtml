@@ -1,0 +1,179 @@
+﻿@model givers.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="hero-section bg-primary text-white py-5 mb-4 rounded">
+    <div class="container text-center">
+        <h1 class="display-4 mb-3"><i class="fas fa-hands-helping me-3"></i>Disaster Alleviation Foundation</h1>
+        <p class="lead">Working together to provide aid and support to communities affected by disasters</p>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="mt-4">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-user-plus me-2"></i>Get Involved
+                </a>
+                <a asp-controller="Donations" asp-action="Create" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-heart me-2"></i>Donate Now
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-5">
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                <h4>@Model.ActiveIncidents</h4>
+                <p class="card-text">Active Incidents</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-clipboard-list fa-3x mb-3"></i>
+                <h4>@Model.TotalIncidents</h4>
+                <p class="card-text">Total Incidents</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-hand-holding-heart fa-3x mb-3"></i>
+                <h4>R @Model.TotalDonations.ToString("N0")</h4>
+                <p class="card-text">Total Donations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-3x mb-3"></i>
+                <h4>@Model.TotalVolunteers</h4>
+                <p class="card-text">Active Volunteers</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Incidents -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Recent Incidents</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentIncidents.Any())
+                {
+                    @foreach (var incident in Model.RecentIncidents)
+                    {
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <div>
+                                <strong>@incident.IncidentType</strong>
+                                <br>
+                                <small class="text-muted">@incident.Location.City, @incident.Location.Province</small>
+                                <br>
+                                <span class="badge bg-@(incident.Status == "Reported" ? "danger" : incident.Status == "In Progress" ? "warning" : "success")">
+                                    @incident.Status
+                                </span>
+                            </div>
+                            <small class="text-muted">@incident.DateReported.ToString("MMM dd")</small>
+                        </div>
+                    }
+                    <div class="mt-3">
+                        <a asp-controller="Incidents" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                            View All Incidents
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No incidents reported yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Donations -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-heart me-2"></i>Recent Donations</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentDonations.Any())
+                {
+                    @foreach (var donation in Model.RecentDonations)
+                    {
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <div>
+                                <strong>@donation.Donor.FirstName @donation.Donor.LastName</strong>
+                                <br>
+                                <small class="text-muted">@donation.DonationType</small>
+                            </div>
+                            <div class="text-end">
+                                <strong>R @donation.Amount.ToString("N0")</strong>
+                                <br>
+                                <small class="text-muted">@donation.DateDonated.ToString("MMM dd")</small>
+                            </div>
+                        </div>
+                    }
+                    <div class="mt-3">
+                        <a asp-controller="Donations" asp-action="Create" class="btn btn-sm btn-outline-success">
+                            Make a Donation
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No donations yet.</p>
+                    <a asp-controller="Donations" asp-action="Create" class="btn btn-sm btn-success">
+                        Make the First Donation
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How to Help Section -->
+@if (!User.Identity.IsAuthenticated)
+{
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-question-circle me-2"></i>How Can You Help?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                            <h5>Report Incidents</h5>
+                            <p>Help us identify areas that need immediate assistance by reporting disasters and emergencies.</p>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-danger">Report Now</a>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-heart fa-3x text-success mb-3"></i>
+                            <h5>Make Donations</h5>
+                            <p>Support relief efforts with monetary donations or by donating resources and supplies.</p>
+                            <a asp-controller="Donations" asp-action="Create" class="btn btn-outline-success">Donate</a>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                            <h5>Volunteer</h5>
+                            <p>Join our team of volunteers and contribute your time and skills to help those in need.</p>
+                            <a asp-controller="Volunteers" asp-action="Register" class="btn btn-outline-warning">Volunteer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

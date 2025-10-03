@@ -1,0 +1,145 @@
+@model IEnumerable<givers.Models.Donation>
+@{
+    ViewData["Title"] = "My Donations";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-heart me-2"></i>My Donations</h2>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="fas fa-plus me-1"></i>Make Donation
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    @if (Model.Any())
+    {
+        @foreach (var donation in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">@donation.DonationType</h6>
+                        <span class="badge bg-@(donation.Status == "Completed" ? "success" : donation.Status == "Pending" ? "warning" : "danger")">
+                            @donation.Status
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong class="text-success">R @donation.Amount.ToString("N2")</strong>
+                            </div>
+                            <div class="col-6 text-end">
+                                <small class="text-muted">@donation.DateDonated.ToString("MMM dd, yyyy")</small>
+                            </div>
+                        </div>
+
+                        @if (donation.DonationType == "Material" && donation.Resources.Any())
+                        {
+                            <div class="mb-2">
+                                <small class="text-muted">Resources:</small>
+                                <ul class="list-unstyled mb-0">
+                                    @foreach (var resource in donation.Resources.Take(3))
+                                    {
+                                        <li><small>• @resource.ResourceType (@resource.Quantity @resource.Unit)</small></li>
+                                    }
+                                    @if (donation.Resources.Count > 3)
+                                    {
+                                        <li><small>• ... and @(donation.Resources.Count - 3) more</small></li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(donation.PaymentMethod))
+                        {
+                            <div class="mb-2">
+                                <small class="text-muted">Payment Method: </small>
+                                <small>@donation.PaymentMethod</small>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(donation.ReceiptNumber))
+                        {
+                            <div class="mb-2">
+                                <small class="text-muted">Receipt: </small>
+                                <small>@donation.ReceiptNumber</small>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex gap-2">
+                            <a asp-action="Details" asp-route-id="@donation.DonationId" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye me-1"></i>Details
+                            </a>
+                            @if (donation.Status == "Completed" && !string.IsNullOrEmpty(donation.ReceiptNumber))
+                            {
+                                <a asp-action="Receipt" asp-route-id="@donation.DonationId" class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-download me-1"></i>Receipt
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                <h4>No donations yet</h4>
+                <p class="text-muted">You haven't made any donations yet. Start making a difference today!</p>
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="fas fa-heart me-1"></i>Make Your First Donation
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Summary Statistics -->
+@if (Model.Any())
+{
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Donation Summary</h5>
+        </div>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <h4 class="text-success">R @Model.Sum(d => d.Amount).ToString("N2")</h4>
+                    <small class="text-muted">Total Donated</small>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-primary">@Model.Count()</h4>
+                    <small class="text-muted">Total Donations</small>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-info">@Model.Count(d => d.DonationType == "Monetary")</h4>
+                    <small class="text-muted">Monetary</small>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-warning">@Model.Count(d => d.DonationType == "Material")</h4>
+                    <small class="text-muted">Material</small>
+                </div>
+            </div>
+        </div>
+    </div>
+}

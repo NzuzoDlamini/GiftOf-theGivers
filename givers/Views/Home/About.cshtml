@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<div class="hero-section bg-primary text-white py-5 mb-5 rounded">
+    <div class="container text-center">
+        <h1 class="display-4 mb-3"><i class="fas fa-hands-helping me-3"></i>About Our Foundation</h1>
+        <p class="lead">Dedicated to providing immediate relief and long-term support to communities affected by disasters</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <h2>Our Mission</h2>
+        <p class="lead">To provide rapid, effective disaster relief and long-term recovery support to communities in need, while building resilience for future challenges.</p>
+        
+        <p>The Disaster Alleviation Foundation was established with the core belief that in times of crisis, humanity must come together to support those in need. We coordinate relief efforts, manage resources, and mobilize volunteers to ensure that help reaches those who need it most, when they need it most.</p>
+
+        <h3 class="mt-4">What We Do</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card border-danger">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                        <h5>Emergency Response</h5>
+                        <p>Rapid deployment of resources and personnel to disaster-affected areas for immediate relief operations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-body text-center">
+                        <i class="fas fa-heart fa-3x text-success mb-3"></i>
+                        <h5>Resource Management</h5>
+                        <p>Efficient collection, storage, and distribution of donations including food, medical supplies, and clothing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <div class="card border-warning">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                        <h5>Volunteer Coordination</h5>
+                        <p>Training and deploying skilled volunteers to support relief efforts and community rebuilding initiatives.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-info">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                        <h5>Recovery Support</h5>
+                        <p>Long-term assistance to help communities rebuild and develop resilience against future disasters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Our Impact</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <h3 class="text-primary">500+</h3>
+                    <p class="text-muted">Incidents Responded To</p>
+                </div>
+                <div class="text-center mb-3">
+                    <h3 class="text-success">R 2.5M</h3>
+                    <p class="text-muted">Total Donations Received</p>
+                </div>
+                <div class="text-center mb-3">
+                    <h3 class="text-warning">1,200+</h3>
+                    <p class="text-muted">Active Volunteers</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-info">50,000+</h3>
+                    <p class="text-muted">People Helped</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-hands-helping me-2"></i>Get Involved</h5>
+            </div>
+            <div class="card-body">
+                <p>Ready to make a difference? Join our community of compassionate individuals working to help those in need.</p>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Volunteers" asp-action="Register" class="btn btn-warning">
+                        <i class="fas fa-users me-1"></i>Become a Volunteer
+                    </a>
+                    <a asp-controller="Donations" asp-action="Create" class="btn btn-success">
+                        <i class="fas fa-heart me-1"></i>Make a Donation
+                    </a>
+                    <a asp-controller="Incidents" asp-action="Create" class="btn btn-danger">
+                        <i class="fas fa-exclamation-triangle me-1"></i>Report an Incident
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Our Story</h5>
+            </div>
+            <div class="card-body">
+                <p>Founded in 2020 in response to the growing need for coordinated disaster relief efforts, the Disaster Alleviation Foundation has grown from a small group of concerned citizens to a comprehensive relief organization serving communities across South Africa.</p>
+                
+                <p>Our foundation recognizes that disasters don't discriminate - they affect people from all walks of life. Whether it's flooding in coastal areas, fires in rural communities, or other emergencies, we believe that every person deserves access to immediate help and long-term support for recovery.</p>
+                
+                <p>Through our innovative platform, we've streamlined the process of reporting incidents, coordinating volunteers, and managing donations to ensure that help reaches those who need it most efficiently and effectively.</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,116 @@
+@model givers.ViewModels.VolunteerViewModel
+@{
+    ViewData["Title"] = "Volunteer Registration";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="fas fa-users me-2"></i>Volunteer Registration</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Thank you for your interest in volunteering!</strong> 
+                    By joining our volunteer team, you'll help make a real difference in communities affected by disasters.
+                </div>
+
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Skills" class="form-label"></label>
+                        <textarea asp-for="Skills" class="form-control" rows="3" 
+                                  placeholder="List your skills, qualifications, and areas of expertise (e.g., medical training, construction, logistics, communication, etc.)"></textarea>
+                        <span asp-validation-for="Skills" class="text-danger"></span>
+                        <div class="form-text">
+                            Examples: First Aid Certified, Driver's License, Multilingual, IT Support, 
+                            Counseling, Teaching, Emergency Response, etc.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Availability" class="form-label"></label>
+                        <textarea asp-for="Availability" class="form-control" rows="3" 
+                                  placeholder="Describe your availability (days, times, frequency)"></textarea>
+                        <span asp-validation-for="Availability" class="text-danger"></span>
+                        <div class="form-text">
+                            Examples: Weekends only, Monday-Friday 9-5, Evenings after 6pm, 
+                            Available for emergency callouts, etc.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="EmergencyContact" class="form-label"></label>
+                        <input asp-for="EmergencyContact" class="form-control" 
+                               placeholder="Name and phone number of emergency contact" />
+                        <span asp-validation-for="EmergencyContact" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PreferredTasks" class="form-label"></label>
+                        <textarea asp-for="PreferredTasks" class="form-control" rows="3" 
+                                  placeholder="What types of volunteer work are you most interested in?"></textarea>
+                        <span asp-validation-for="PreferredTasks" class="text-danger"></span>
+                        <div class="form-text">
+                            Examples: Direct victim support, Supply distribution, Administrative tasks, 
+                            Field operations, Training others, etc.
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-clipboard-check me-2"></i>Volunteer Commitment</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="commitment1" required>
+                                <label class="form-check-label" for="commitment1">
+                                    I understand that volunteering may involve physical activities and exposure to challenging situations.
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="commitment2" required>
+                                <label class="form-check-label" for="commitment2">
+                                    I agree to undergo background verification as required by the organization.
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="commitment3" required>
+                                <label class="form-check-label" for="commitment3">
+                                    I will attend any required training sessions for volunteer activities.
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="commitment4" required>
+                                <label class="form-check-label" for="commitment4">
+                                    I understand that this is a volunteer position without monetary compensation.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Important:</strong> After registration, your application will be reviewed and you may be contacted 
+                        for an interview or orientation session. Background checks may be required for certain volunteer roles.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-check me-1"></i>Complete Registration
+                        </button>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

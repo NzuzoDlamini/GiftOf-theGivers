@@ -1,0 +1,183 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-envelope me-2"></i>Contact Us</h4>
+            </div>
+            <div class="card-body">
+                <p class="lead">Get in touch with our team for support, questions, or partnership opportunities.</p>
+                
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select class="form-select" id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="volunteer">Volunteer Questions</option>
+                            <option value="donation">Donation Support</option>
+                            <option value="partnership">Partnership Opportunity</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="media">Media Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5" required 
+                                  placeholder="Please provide details about your inquiry..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-1"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Contact Information -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6><i class="fas fa-building me-2"></i>Head Office</h6>
+                    <p class="mb-1">123 Relief Street<br>
+                    Cape Town, Western Cape<br>
+                    8001, South Africa</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-phone me-2"></i>Phone Numbers</h6>
+                    <p class="mb-1">
+                        <strong>Emergency Hotline:</strong><br>
+                        <a href="tel:+27123456789" class="text-decoration-none">+27 12 345 6789</a>
+                    </p>
+                    <p class="mb-1">
+                        <strong>General Inquiries:</strong><br>
+                        <a href="tel:+27123456790" class="text-decoration-none">+27 12 345 6790</a>
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-envelope me-2"></i>Email Addresses</h6>
+                    <p class="mb-1">
+                        <strong>General:</strong><br>
+                        <a href="mailto:info@disasteralleviation.org">info@disasteralleviation.org</a>
+                    </p>
+                    <p class="mb-1">
+                        <strong>Volunteer Coordinator:</strong><br>
+                        <a href="mailto:volunteers@disasteralleviation.org">volunteers@disasteralleviation.org</a>
+                    </p>
+                    <p class="mb-1">
+                        <strong>Donations:</strong><br>
+                        <a href="mailto:donations@disasteralleviation.org">donations@disasteralleviation.org</a>
+                    </p>
+                </div>
+                
+                <div>
+                    <h6><i class="fas fa-clock me-2"></i>Operating Hours</h6>
+                    <p class="mb-1">
+                        <strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM<br>
+                        <strong>Saturday:</strong> 9:00 AM - 3:00 PM<br>
+                        <strong>Sunday:</strong> Emergency calls only<br>
+                        <strong>24/7 Emergency Hotline:</strong> Always available
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Information -->
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Emergency Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h6><strong>Life-Threatening Emergencies</strong></h6>
+                    <p class="mb-2">For immediate life-threatening emergencies, contact:</p>
+                    <ul class="mb-0">
+                        <li><strong>Police:</strong> 10111</li>
+                        <li><strong>Ambulance:</strong> 10177</li>
+                        <li><strong>Fire Department:</strong> Local numbers</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Disaster Reporting:</strong></p>
+                <p>Use our platform to report non-life-threatening disasters and emergencies that require coordinated relief efforts.</p>
+                
+                <a asp-controller="Incidents" asp-action="Create" class="btn btn-danger w-100">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Report Incident
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Find Us</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Regional Offices</h6>
+                        <div class="mb-3">
+                            <strong>Western Cape</strong><br>
+                            123 Relief Street, Cape Town<br>
+                            Phone: +27 21 123 4567
+                        </div>
+                        <div class="mb-3">
+                            <strong>Gauteng</strong><br>
+                            456 Help Avenue, Johannesburg<br>
+                            Phone: +27 11 123 4567
+                        </div>
+                        <div class="mb-3">
+                            <strong>KwaZulu-Natal</strong><br>
+                            789 Care Road, Durban<br>
+                            Phone: +27 31 123 4567
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Partner Organizations</h6>
+                        <p>We work closely with local emergency services, government agencies, and NGOs to coordinate effective disaster response.</p>
+                        
+                        <h6 class="mt-3">Media Inquiries</h6>
+                        <p>For media inquiries and press information, please contact our media relations team at 
+                        <a href="mailto:media@disasteralleviation.org">media@disasteralleviation.org</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
